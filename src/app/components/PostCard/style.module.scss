@@ -72,3 +72,93 @@
   font-weight: 600;
   font-size: 0.78rem;
 }
+
+/* ---- blog ---- */
+.media {
+  position: relative;
+}
+
+.tall .media {
+  aspect-ratio: 16 / 10;
+}
+
+.tall .body {
+  padding: 18px 20px 20px;
+
+  h3 {
+    font-size: 1.05rem;
+  }
+
+  p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.category {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--farvalle-orange-text);
+  background: var(--farvalle-orange-soft);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+
+  &:hover {
+    background: var(--farvalle-orange);
+    color: var(--white);
+  }
+}
+
+.draft {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--farvalle-green);
+  color: var(--white);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* Card largo (ex.: último post sozinho na linha ocupando a largura toda): vira horizontal, foto à esquerda e texto ao lado — nunca por cima. */
+.card {
+  container-type: inline-size;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+@container (min-width: 700px) {
+  .inner {
+    flex-direction: row;
+  }
+
+  .inner > .media {
+    flex: 0 0 55%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .inner > .body {
+    justify-content: center;
+    padding: 28px 32px;
+  }
+}
+
+.inner > .body {
+  flex: 1;
+}

@@ -1,8 +1,19 @@
 import type { NextConfig } from "next";
-import { hostname } from "os";
 
 const nextConfig: NextConfig = {
-   
+  // Os posts do blog são arquivos em content/blog: garante que vão junto nas funções da Vercel (revalidação).
+  outputFileTracingIncludes: {
+    "/blog/**": ["./content/blog/**"],
+    "/": ["./content/blog/**"],
+    "/sitemap.xml": ["./content/blog/**"],
+  },
+  async redirects() {
+    return [
+      { source: "/noticias", destination: "/blog", permanent: true },
+      { source: "/posts/:slug", destination: "/blog/:slug", permanent: true },
+    ];
+  },
+
   images: {
     remotePatterns: [
         {

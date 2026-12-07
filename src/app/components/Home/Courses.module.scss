@@ -159,7 +159,8 @@
   }
 
   .mobile .cardImage {
-    height: 210px;
+    /* cresce com a largura (tablet): com altura fixa o recorte ficava uma faixa e cortava o queixo */
+    height: clamp(210px, 48vw, 380px);
     order: -1;
     margin-left: 0;
   }

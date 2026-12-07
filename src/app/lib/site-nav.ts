@@ -16,7 +16,7 @@ export const MAIN_MENU: NavigationItem[] = [
     ],
   },
   { id: "vestibular", label: "Vestibular", href: "/matricular", variant: "link", children: [] },
-  { id: "noticias", label: "Notícias", href: "/noticias", variant: "link", children: [] },
+  { id: "blog", label: "Blog", href: "/blog", variant: "link", children: [] },
   { id: "publicacoes", label: "Publicações", href: "/publicacoes-institucionais", variant: "link", children: [] },
   { id: "contato", label: "Contato", href: "/contato", variant: "link", children: [] },
 ];
