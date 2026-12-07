@@ -9,6 +9,9 @@ export const metadata: Metadata = {
     `Educação de hoje para um amanhã com mais oportunidades. Cursos presenciais de Enfermagem, Fisioterapia e Pedagogia em Amargosa/BA. Inscreva-se no ${VESTIBULAR_EDITION}.`,
 };
 
+// Revalida a cada 10 min: posts agendados do blog entram sozinhos na seção da home.
+export const revalidate = 600;
+
 export default function Home() {
   const isProduction = process.env.NEXT_PUBLIC_VERSION === "production";
   return isProduction ? <Main /> : <Maintenance />;

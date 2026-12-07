@@ -9,7 +9,7 @@ const QUICK_LINKS = [
   { href: "/", label: "Início" },
   { href: "/cursos", label: "Cursos" },
   { href: "/matricular", label: "Vestibular" },
-  { href: "/noticias", label: "Notícias" },
+  { href: "/blog", label: "Blog" },
   { href: "/publicacoes-institucionais", label: "Publicações" },
   { href: "/contato", label: "Contato" },
 ];
