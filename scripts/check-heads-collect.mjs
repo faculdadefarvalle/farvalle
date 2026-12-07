@@ -11,7 +11,8 @@ import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 const pw = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const base = (process.argv[2] || "http://127.0.0.1:3000").replace(/\/$/, "");
-const PAGES = ["/", "/a-farvalle", "/cursos", "/cursos/enfermagem", "/cursos/fisioterapia", "/cursos/pedagogia", "/matricular", "/noticias", "/contato"];
+const extra = process.argv.slice(3).filter((arg) => arg.startsWith("/"));
+const PAGES = extra.length ? extra : ["/", "/a-farvalle", "/cursos", "/cursos/enfermagem", "/cursos/fisioterapia", "/cursos/pedagogia", "/matricular", "/blog", "/contato"];
 const WIDTHS = [320, 375, 390, 430, 768, 1024, 1180, 1366, 1600, 1920, 2560];
 
 const browser = await pw.chromium.launch();
