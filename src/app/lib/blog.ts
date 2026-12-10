@@ -57,6 +57,8 @@ export type BlogPost = {
   /** Galeria de fotos do post e onde ela entra no texto. */
   gallery: { src: string; alt: string }[];
   galleryPosition: "meio" | "fim";
+  /** Post de data comemorativa/evento: nunca muda de data quando a aprovação atrasa. */
+  fixedDate: boolean;
   wordCount: number;
   readingMinutes: number;
   html: string;
@@ -203,6 +205,7 @@ export function parsePostFile(file: string, raw: string): BlogPost {
         adjustNote: data.ajuste ? String(data.ajuste) : undefined,
         gallery,
         galleryPosition,
+        fixedDate: data.data_fixa === true,
         wordCount: text.split(/\s+/).filter(Boolean).length,
         readingMinutes: readingMinutes(text),
         html,
@@ -249,6 +252,7 @@ function fromPrismic(doc: PostsDocument): BlogPost {
     faq: [],
     gallery: [],
     galleryPosition: "fim",
+    fixedDate: true,
     wordCount: text.split(/\s+/).filter(Boolean).length,
     readingMinutes: readingMinutes(text),
     html,
