@@ -267,3 +267,19 @@
     justify-content: center;
   }
 }
+
+/* Galeria de fotos do post */
+.prose :global(.blog-galeria) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 28px 0;
+  a { display: block; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--farvalle-sand, #f5efe9); }
+  img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; margin: 0; border-radius: 0; transition: transform 0.3s; }
+  a:hover img { transform: scale(1.03); }
+}
+.prose :global(.blog-galeria[data-qtd="1"]) { grid-template-columns: 1fr; a { aspect-ratio: 16 / 9; } }
+.prose :global(.blog-galeria[data-qtd="3"]) a:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+@media (min-width: 900px) {
+  .prose :global(.blog-galeria[data-qtd="4"]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
