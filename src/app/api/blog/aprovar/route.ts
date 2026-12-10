@@ -14,6 +14,8 @@ import {
   etapaDe,
   lerPost,
   linkWhatsApp,
+  avisarN8n,
+  linkDiretor,
   mensagemParaDiretor,
   mudarEtapa,
   numeroNexus,
@@ -77,7 +79,8 @@ export async function POST(request: Request) {
       await mudarEtapa(slug, "farvalle", { ajuste: null, motivo: "aprovado pela Nexus, enviado ao diretor" });
       const numero = numeroResponsavel();
       const prevista = dataAoAprovar(post, await todosOsPosts());
-      return Response.json({ ok: true, etapa: "farvalle", whatsapp: linkWhatsApp(numero, mensagemParaDiretor(post, prevista.texto)) });
+      const enviadoAuto = await avisarN8n("diretor", { slug, titulo: post.title, quando: prevista.texto, link: linkDiretor(slug) });
+      return Response.json({ ok: true, etapa: "farvalle", enviadoAuto, whatsapp: linkWhatsApp(numero, mensagemParaDiretor(post, prevista.texto)) });
     }
     if (acao === "ajuste_nexus" && ehNexus) {
       if (!comentario) return Response.json({ error: "Escreva o que precisa mudar." }, { status: 400 });
@@ -100,6 +103,7 @@ export async function POST(request: Request) {
       if (!comentario) return Response.json({ error: "Escreva o que precisa mudar." }, { status: 400 });
       await mudarEtapa(slug, "nexus", { ajuste: comentario, motivo: "ajuste pedido pelo diretor" });
       const texto = `Ajuste pedido no post do blog da Farvalle "${post.title}":\n\n${comentario}`;
+      await avisarN8n("ajuste_diretor", { slug, titulo: post.title, comentario });
       return Response.json({ ok: true, etapa: "nexus", whatsapp: linkWhatsApp(numeroNexus(), texto) });
     }
     if (acao === "voltar" && ehNexus) {
