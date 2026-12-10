@@ -23,20 +23,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getBlogPost(slug);
   if (!post) return { title: "Blog" };
+  const title = post.seoTitle || post.title;
+  const description = post.seoDescription || post.excerpt;
   return {
-    title: post.title,
-    description: post.excerpt,
+    title,
+    description,
+    keywords: post.tags.length ? post.tags : undefined,
+    authors: post.author ? [{ name: post.author }] : undefined,
     alternates: { canonical: `/blog/${post.slug}` },
     robots: post.draft ? { index: false } : undefined,
     openGraph: {
       type: "article",
-      title: post.title,
-      description: post.excerpt,
+      locale: "pt_BR",
+      siteName: "Farvalle — Faculdade Regional do Valle",
+      title,
+      description,
       url: `/blog/${post.slug}`,
       publishedTime: post.date,
       modifiedTime: post.updated,
       section: post.category,
+      tags: post.tags.length ? post.tags : undefined,
       images: post.cover ? [{ url: post.cover, alt: post.coverAlt }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: post.cover ? [post.cover] : undefined,
     },
   };
 }
@@ -49,23 +62,53 @@ export default async function BlogPostPage({ params }: Props) {
   const related = await getRelatedPosts(post, 3);
   const url = `${SITE}/blog/${post.slug}`;
   const cover = post.cover ? (post.cover.startsWith("http") ? post.cover : `${SITE}${post.cover}`) : undefined;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt,
-    datePublished: post.date,
-    dateModified: post.updated || post.date,
-    mainEntityOfPage: url,
-    image: cover ? [cover] : undefined,
-    articleSection: post.category,
-    author: { "@type": post.author ? "Person" : "Organization", name: post.author || "Farvalle" },
-    publisher: {
-      "@type": "CollegeOrUniversity",
-      name: "Farvalle — Faculdade Regional do Valle",
-      logo: { "@type": "ImageObject", url: `${SITE}/farvalle-logo.png` },
-    },
+  const isOrganization = !post.author || /equipe|farvalle/i.test(post.author);
+  const publisher = {
+    "@type": "CollegeOrUniversity",
+    name: "Farvalle — Faculdade Regional do Valle",
+    url: SITE,
+    logo: { "@type": "ImageObject", url: `${SITE}/farvalle-logo.png` },
   };
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.seoDescription || post.excerpt,
+      datePublished: post.date,
+      dateModified: post.updated || post.date,
+      mainEntityOfPage: url,
+      url,
+      inLanguage: "pt-BR",
+      image: cover ? [cover] : undefined,
+      articleSection: post.category,
+      keywords: post.tags.length ? post.tags.join(", ") : undefined,
+      wordCount: post.wordCount,
+      author: isOrganization
+        ? { "@type": "Organization", name: post.author || "Farvalle", url: SITE }
+        : { "@type": "Person", name: post.author },
+      publisher,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
+        { "@type": "ListItem", position: 3, name: post.category, item: `${SITE}/blog/categoria/${post.categorySlug}` },
+        { "@type": "ListItem", position: 4, name: post.title, item: url },
+      ],
+    },
+  ];
+  if (post.faq.length) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: post.faq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_`]/g, "") },
+      })),
+    });
+  }
+  const jsonLd = { "@context": "https://schema.org", "@graph": graph };
 
   return (
     <>

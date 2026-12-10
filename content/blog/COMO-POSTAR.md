@@ -12,6 +12,31 @@ O responsável manda o texto e as fotos pelo chat do Claude, e o Claude publica.
    Com revisão antes: subir com `rascunho: true` numa branch de prévia, mostrar, depois tirar o rascunho na `main`.
 5. Conferir no ar: /blog, o post, a home (3 mais recentes) e /blog/rss.xml.
 
+## Aprovação (duas etapas, com WhatsApp)
+
+1. Todo post novo sobe com `rascunho: true` (etapa `aprovacao: nexus`) e data marcada.
+2. **Nexus** aprova no painel **/blog/aprovar/<chave>** (chave em `BLOG_APROVACAO_CHAVE`, só na Vercel). Ao aprovar, a etapa vira `aprovacao: farvalle` e aparece o botão **Enviar pro diretor no WhatsApp** (mensagem pronta com o link do post).
+3. **Diretor** abre o link individual (`/blog/aprovar/post/<slug>?s=<assinatura>`; a assinatura vale só para aquele post) e toca em **Aprovar** → o rascunho sai e o post entra no ar sozinho na data (se a data já passou, entra na hora).
+4. **Pedir ajuste no texto** ou **Trocar a foto**: o pedido fica gravado em `ajuste:` no post, ele volta para a etapa da Nexus e aparece o botão **Avisar a Nexus no WhatsApp**.
+5. **🖼️ Fotos e galeria** (Nexus a qualquer momento; diretor na etapa dele): **Trocar a capa** e **+ Adicionar fotos** (até 12) — a foto é reduzida no aparelho (máx. 2400 px, JPEG) e gravada em `public/blog/<slug>/`; a galeria entra **no meio** (antes do subtítulo central, ou depois do parágrafo do meio) ou **no fim** do texto (`galeria:` e `galeria_posicao:` no cabeçalho).
+6. No painel: **Aprovar no lugar dele**, **Trazer de volta** e **Desfazer aprovação**.
+
+Variáveis na Vercel: `BLOG_APROVACAO_CHAVE`, `GITHUB_BLOG_TOKEN` (token só deste repositório, Contents: read/write), `BLOG_WHATSAPP_NEXUS`, `BLOG_WHATSAPP_RESPONSAVEL`, `BLOG_RESPONSAVEL_NOME`. Números de telefone nunca no código (o repositório é público). Páginas `noindex` e fora do robots/sitemap.
+
+### Galeria escrita à mão
+
+```yaml
+galeria: ["/blog/<slug>/foto-1.jpg", "/blog/<slug>/foto-2.jpg"]
+galeria_posicao: meio   # ou fim
+```
+
+## SEO (todo post)
+
+- `seo_titulo` (até ~50 caracteres) e `seo_descricao` (140 a 155) com a palavra-chave principal; `tags` = palavras-chave.
+- Palavra-chave no título, no primeiro parágrafo e em um subtítulo; 2 ou mais links internos (curso e /matricular); `capa_alt` descrevendo a foto.
+- `faq` quando fizer sentido: vira seção "Perguntas frequentes" e dados estruturados FAQPage.
+- O site gera sozinho: canonical, Open Graph/Twitter, BlogPosting + BreadcrumbList, sitemap e RSS.
+
 ## Regras do conteúdo
 
 - Fotos de pessoas: só alunos/professores reais da Farvalle; cada aluno nas peças do próprio curso.

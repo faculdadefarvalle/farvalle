@@ -45,6 +45,19 @@ export type BlogPost = {
   /** object-position da capa nos cards (ex.: "50% 25%") para não cortar rostos. */
   coverPosition?: string;
   tags: string[];
+  /** SEO: título e descrição para o Google (opcionais; sem eles valem titulo/resumo). */
+  seoTitle?: string;
+  seoDescription?: string;
+  /** Perguntas frequentes: aparecem no fim do post e viram FAQPage nos dados estruturados. */
+  faq: { question: string; answer: string }[];
+  /** Etapa de aprovação enquanto é rascunho: "nexus" (aguardando a Nexus) ou "farvalle" (aguardando o diretor). */
+  approvalStage?: "nexus" | "farvalle";
+  /** Último pedido de ajuste (texto). */
+  adjustNote?: string;
+  /** Galeria de fotos do post e onde ela entra no texto. */
+  gallery: { src: string; alt: string }[];
+  galleryPosition: "meio" | "fim";
+  wordCount: number;
   readingMinutes: number;
   html: string;
   draft: boolean;
@@ -89,6 +102,30 @@ const readingMinutes = (text: string) => Math.max(1, Math.round(text.split(/\s+/
 marked.setOptions({ gfm: true, breaks: false });
 
 /** Ajustes no HTML do markdown: imagens com lazy-load, links externos em nova aba, vídeos responsivos. */
+const escAttr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+/** Galeria em grade (cada foto abre em tamanho grande); entra no meio do texto (antes do subtítulo central) ou no fim. */
+function comGaleria(html: string, fotos: { src: string; alt: string }[], posicao: "meio" | "fim") {
+  if (!fotos.length) return html;
+  const bloco = `\n<div class="blog-galeria" data-qtd="${Math.min(fotos.length, 4)}">${fotos
+    .map((f) => `<a href="${escAttr(f.src)}" target="_blank" rel="noopener"><img src="${escAttr(f.src)}" alt="${escAttr(f.alt)}"></a>`)
+    .join("")}</div>\n`;
+  if (posicao === "meio") {
+    const h2 = [...html.matchAll(/<h2[\s>]/g)].map((m) => m.index ?? 0);
+    if (h2.length >= 2) {
+      const at = h2[Math.floor(h2.length / 2)];
+      return html.slice(0, at) + bloco + html.slice(at);
+    }
+    // poucos subtítulos: entra depois do parágrafo do meio
+    const fimP = [...html.matchAll(/<\/p>/g)].map((m) => (m.index ?? 0) + 4);
+    if (fimP.length >= 2) {
+      const at = fimP[Math.floor(fimP.length / 2) - 1];
+      return html.slice(0, at) + bloco + html.slice(at);
+    }
+  }
+  return html + bloco;
+}
+
 function enhanceHtml(html: string) {
   return html
     .replace(/<img /g, '<img loading="lazy" decoding="async" ')
@@ -114,16 +151,34 @@ function toIso(value: unknown): string | undefined {
   return Number.isNaN(d.getTime()) ? undefined : d.toISOString();
 }
 
-function readFilePosts(): BlogPost[] {
-  if (!fs.existsSync(CONTENT_DIR)) return [];
-  return fs
-    .readdirSync(CONTENT_DIR)
-    .filter((file) => file.endsWith(".md") && !file.startsWith("_") && file === file.toLowerCase())
-    .map((file) => {
-      const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
+/** Lê um post a partir do texto do arquivo .md (usado pelo site e pela página de aprovação). */
+export function parsePostFile(file: string, raw: string): BlogPost {
+
       const { data, content } = matter(raw);
       const slug = slugify(String(data.slug || file.replace(/\.md$/, "")));
-      const html = enhanceHtml(marked.parse(content) as string);
+      const faq = Array.isArray(data.faq)
+        ? data.faq
+            .map((item: Record<string, unknown>) => ({
+              question: String(item?.pergunta ?? item?.question ?? "").trim(),
+              answer: String(item?.resposta ?? item?.answer ?? "").trim(),
+            }))
+            .filter((item: { question: string; answer: string }) => item.question && item.answer)
+        : [];
+      const faqHtml = faq.length
+        ? `\n<h2 id="perguntas-frequentes">Perguntas frequentes</h2>\n${faq
+            .map((item: { question: string; answer: string }) => `<h3>${item.question}</h3>\n${marked.parse(item.answer)}`)
+            .join("\n")}`
+        : "";
+      const tituloPost = String(data.titulo || data.title || slug);
+      const gallery = (Array.isArray(data.galeria) ? data.galeria : [])
+        .map((item: unknown, i: number) =>
+          typeof item === "string"
+            ? { src: item, alt: `${tituloPost} — foto ${i + 1}` }
+            : { src: String((item as Record<string, unknown>)?.src || ""), alt: String((item as Record<string, unknown>)?.alt || `${tituloPost} — foto ${i + 1}`) },
+        )
+        .filter((g: { src: string }) => /^\/blog\/[a-z0-9-]+\/[A-Za-z0-9._-]+$/.test(g.src));
+      const galleryPosition: "meio" | "fim" = data.galeria_posicao === "meio" ? "meio" : "fim";
+      const html = enhanceHtml(comGaleria(marked.parse(content) as string, gallery, galleryPosition) + faqHtml);
       const text = stripHtml(html);
       const date = toIso(data.data ?? data.date) || new Date().toISOString();
       const category = String(data.categoria || data.category || "Notícias");
@@ -141,13 +196,33 @@ function readFilePosts(): BlogPost[] {
         coverAlt: String(data.capa_alt || data.titulo || ""),
         coverPosition: data.capa_posicao ? String(data.capa_posicao) : undefined,
         tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+        seoTitle: data.seo_titulo ? String(data.seo_titulo) : undefined,
+        seoDescription: data.seo_descricao ? String(data.seo_descricao) : undefined,
+        faq,
+        approvalStage: data.aprovacao === "farvalle" ? "farvalle" : data.aprovacao === "nexus" ? "nexus" : undefined,
+        adjustNote: data.ajuste ? String(data.ajuste) : undefined,
+        gallery,
+        galleryPosition,
+        wordCount: text.split(/\s+/).filter(Boolean).length,
         readingMinutes: readingMinutes(text),
         html,
         draft: data.rascunho === true,
         listed: data.oculto !== true,
         source: "arquivo" as const,
       };
-    });
+    }
+
+function readFilePosts(): BlogPost[] {
+  if (!fs.existsSync(CONTENT_DIR)) return [];
+  return fs
+    .readdirSync(CONTENT_DIR)
+    .filter((file) => file.endsWith(".md") && !file.startsWith("_") && file === file.toLowerCase())
+    .map((file) => parsePostFile(file, fs.readFileSync(path.join(CONTENT_DIR, file), "utf8")));
+}
+
+/** Posts em arquivo lidos do disco (inclui rascunhos e agendados). */
+export function getLocalFilePosts(): BlogPost[] {
+  return readFilePosts();
 }
 
 /* ---------------------------------------------------------------- prismic */
@@ -171,6 +246,10 @@ function fromPrismic(doc: PostsDocument): BlogPost {
     coverAlt: image?.alt || doc.data?.title || "",
     coverPosition: POSICAO_CAPA_PRISMIC[doc.uid] || "50% 20%",
     tags: [],
+    faq: [],
+    gallery: [],
+    galleryPosition: "fim",
+    wordCount: text.split(/\s+/).filter(Boolean).length,
     readingMinutes: readingMinutes(text),
     html,
     draft: false,
