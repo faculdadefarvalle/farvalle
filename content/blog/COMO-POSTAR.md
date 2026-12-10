@@ -44,3 +44,10 @@ galeria_posicao: meio   # ou fim
 - Categoria nova é criada automaticamente (vira filtro em /blog/categoria/<nome>).
 - Matérias antigas do Prismic continuam aparecendo (categoria "Notícias"); um arquivo com o mesmo slug substitui a do Prismic.
 - Endereços antigos /noticias e /posts/<slug> redirecionam para /blog.
+
+
+## Atraso na aprovação (datas)
+
+- Se um post for aprovado **depois** da data marcada, ele vai sozinho para o **próximo dia livre (sem outro post agendado): terça ou quinta, às 9h** (horário da Bahia). Assim nenhum post se perde.
+- Posts de **data comemorativa ou evento** (Natal, Ano Novo, início das aulas etc.) levam `data_fixa: true` no cabeçalho e **nunca mudam de data**. Se a data passar sem aprovação, o painel avisa e o post não vai ao ar.
+- O painel e a página do diretor mostram a data em que o post vai ao ar se for aprovado agora.
