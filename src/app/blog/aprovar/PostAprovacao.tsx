@@ -16,6 +16,8 @@ export type PostBase = {
   seoDescription: string;
   gallery: { src: string; url: string }[];
   galleryPosition: "meio" | "fim";
+  /** Aviso quando a data muda ao aprovar (atraso) ou quando a data comemorativa passou. */
+  avisoData?: string;
 };
 
 /** Post completo, como vai aparecer no site, com a área de ações embaixo. */
@@ -28,6 +30,7 @@ export function PostAprovacao({ post: p, numero, children }: { post: PostBase; n
         <h2 className={s.postTitle}>{p.title}</h2>
         <p className={s.lead}>{p.excerpt}</p>
         <p className={s.when}>Publica: {p.when}</p>
+        {p.avisoData && <p className={s.avisoData}>{p.avisoData}</p>}
         <details className={s.seo}>
           <summary>Como aparece no Google</summary>
           <span className={s.gt}>{p.seoTitle}</span>

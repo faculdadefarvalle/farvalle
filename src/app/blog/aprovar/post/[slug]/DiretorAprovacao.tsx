@@ -17,6 +17,7 @@ export function DiretorAprovacao({ assinatura, ligada, nome, etapa: inicial, pos
   const [enviando, setEnviando] = useState(false);
   const [aviso, setAviso] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [quandoFinal, setQuandoFinal] = useState(post.when);
 
   async function agir(acao: "aprovar_final" | "ajuste_diretor", comentario = "") {
     setEnviando(true);
@@ -30,6 +31,7 @@ export function DiretorAprovacao({ assinatura, ligada, nome, etapa: inicial, pos
       const data = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(data.error || "Não deu certo. Tente de novo.");
       setEtapa(data.etapa);
+      if (data.quando) setQuandoFinal(data.quando);
       if (acao === "ajuste_diretor") {
         setWhatsapp(data.whatsapp || "");
         setAberto(null);
@@ -74,7 +76,7 @@ export function DiretorAprovacao({ assinatura, ligada, nome, etapa: inicial, pos
         )}
         {etapa === "aprovado" && (
           <p className={s.aviso} role="status">
-            Post aprovado! Ele entra no ar sozinho em {post.when}. Obrigado!
+            Post aprovado! Ele entra no ar sozinho em {quandoFinal}. Obrigado!
           </p>
         )}
         {etapa === "nexus" && (

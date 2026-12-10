@@ -113,8 +113,8 @@ export async function lerPost(slug: string): Promise<BlogPost | null> {
   return getLocalFilePosts().find((p) => p.slug === slug) || null;
 }
 
-/** Posts em aprovação ou agendados (rascunho ou data futura), do mais próximo ao mais distante. */
-export async function postsDoPainel(): Promise<BlogPost[]> {
+/** Todos os posts em arquivo (GitHub quando ligado; senão disco). */
+export async function todosOsPosts(): Promise<BlogPost[]> {
   let posts: BlogPost[];
   if (aprovacaoLigada()) {
     const lista = ((await gh(`contents/${DIR}?ref=${BRANCH}`)) as GhFile[]).filter(
@@ -124,8 +124,60 @@ export async function postsDoPainel(): Promise<BlogPost[]> {
   } else {
     posts = getLocalFilePosts();
   }
+  return posts;
+}
+
+/** Posts em aprovação ou agendados (rascunho ou data futura), do mais próximo ao mais distante. */
+export async function postsDoPainel(todos?: BlogPost[]): Promise<BlogPost[]> {
+  const posts = todos || (await todosOsPosts());
   const agora = Date.now();
   return posts.filter((p) => p.draft || new Date(p.date).getTime() > agora).sort((a, b) => (a.date < b.date ? -1 : 1));
+}
+
+/* ------------------------------------------------------------------ datas (aprovação atrasada) */
+
+/**
+ * Regra: post aprovado depois da data marcada
+ * vai para o próximo horário livre — terça ou quinta às 9h (horário da Bahia), num dia sem outro post agendado.
+ * Post de data comemorativa/evento (data_fixa: true) nunca muda de data; se a data passou, não é publicado.
+ */
+const DIAS_PUBLICACAO = [2, 4]; // terça e quinta
+const HORA_PUBLICACAO = "09:00";
+const MARGEM_MS = 15 * 60 * 1000;
+const diaBahia = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bahia" }).format(d); // AAAA-MM-DD
+const diaDaSemana = (dia: string) => new Date(`${dia}T12:00:00-03:00`).getUTCDay();
+
+export type DataPrevista = { iso: string; texto: string; mudou: boolean; motivo?: "passou" | "ocupada"; expirado?: boolean };
+
+export function dataAoAprovar(post: BlogPost, todos: BlogPost[], agora = new Date()): DataPrevista {
+  const original = new Date(post.date);
+  if (post.fixedDate) {
+    return { iso: post.date, texto: quando(post.date), mudou: false, expirado: original.getTime() < agora.getTime() };
+  }
+  const ocupados = new Set(
+    todos
+      .filter((p) => p.slug !== post.slug && (!p.draft || p.fixedDate) && new Date(p.date).getTime() >= agora.getTime() - 86_400_000)
+      .map((p) => diaBahia(new Date(p.date))),
+  );
+  // Data ainda no futuro: mantém o planejado (inclusive dois posts no mesmo dia, se foi assim planejado).
+  const passou = original.getTime() < agora.getTime() + MARGEM_MS;
+  if (!passou) return { iso: post.date, texto: quando(post.date), mudou: false };
+  const inicio = agora;
+  for (let i = 0; i < 120; i++) {
+    const dia = diaBahia(new Date(inicio.getTime() + i * 86_400_000));
+    if (!DIAS_PUBLICACAO.includes(diaDaSemana(dia)) || ocupados.has(dia)) continue;
+    const slot = new Date(`${dia}T${HORA_PUBLICACAO}:00-03:00`);
+    if (slot.getTime() < agora.getTime() + MARGEM_MS) continue;
+    return { iso: slot.toISOString(), texto: quando(slot.toISOString()), mudou: true, motivo: "passou" };
+  }
+  return { iso: post.date, texto: quando(post.date), mudou: false };
+}
+
+/** Data no formato do cabeçalho do post: "AAAA-MM-DD HH:mm" (horário da Bahia). */
+export function dataCabecalho(iso: string) {
+  const d = new Date(iso);
+  const hora = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Bahia", hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
+  return `${diaBahia(d)} ${hora}`;
 }
 
 const aspas = (s: string) => `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, " ").trim()}"`;
@@ -156,10 +208,11 @@ async function editarCabecalho(slug: string, mexer: (c: Cabecalho) => void, moti
 }
 
 /** Muda a etapa de aprovação do post. */
-export async function mudarEtapa(slug: string, etapa: Etapa, opcoes: { ajuste?: string | null; motivo: string }) {
+export async function mudarEtapa(slug: string, etapa: Etapa, opcoes: { ajuste?: string | null; motivo: string; data?: string }) {
   return editarCabecalho(
     slug,
     (c) => {
+      if (opcoes.data) por(c, "data", opcoes.data);
       tirar(c, "rascunho");
       tirar(c, "aprovacao");
       if (opcoes.ajuste !== undefined) tirar(c, "ajuste");

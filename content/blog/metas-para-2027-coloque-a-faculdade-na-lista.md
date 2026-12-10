@@ -15,6 +15,7 @@ faq:
     resposta: "Sim. As inscrições do Vestibular 2027.1 da Farvalle estão abertas e são feitas pelo site, em [farvalle.edu.br/matricular](/matricular)."
   - pergunta: "Trabalho durante o dia. Consigo fazer faculdade?"
     resposta: "Os cursos da Farvalle são presenciais e no turno da noite, pensados para quem trabalha durante o dia."
+data_fixa: true
 rascunho: true
 ---
 

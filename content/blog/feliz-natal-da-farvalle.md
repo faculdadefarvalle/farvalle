@@ -10,6 +10,7 @@ capa_posicao: "50% 40%"
 tags: [natal, farvalle, amargosa, comunidade]
 seo_titulo: "Feliz Natal da Farvalle"
 seo_descricao: "Uma mensagem de Natal da Farvalle – Faculdade Regional do Valle para alunos, professores, colaboradores e toda a comunidade de Amargosa e região."
+data_fixa: true
 rascunho: true
 ---
 

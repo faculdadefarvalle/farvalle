@@ -14,6 +14,7 @@ seo_descricao: "Descrição para o Google, com a palavra-chave principal."   # 1
 faq:                          # opcional: vira "Perguntas frequentes" no fim do post e aparece no Google
   - pergunta: "Pergunta?"
     resposta: "Resposta curta e direta."
+# data_fixa: true   # só para data comemorativa/evento: nunca muda de data
 rascunho: true                # true = só aparece na prévia; tirar (ou false) para publicar
 # oculto: true                # abre pelo link, mas não aparece nas listas
 ---
