@@ -1,6 +1,9 @@
 import {
   adicionarNaGaleria,
   aprovacaoLigada,
+  dataAoAprovar,
+  dataCabecalho,
+  todosOsPosts,
   lerFoto,
   posicaoDaGaleria,
   removerDaGaleria,
@@ -73,7 +76,8 @@ export async function POST(request: Request) {
     if (acao === "aprovar_nexus" && ehNexus) {
       await mudarEtapa(slug, "farvalle", { ajuste: null, motivo: "aprovado pela Nexus, enviado ao diretor" });
       const numero = numeroResponsavel();
-      return Response.json({ ok: true, etapa: "farvalle", whatsapp: linkWhatsApp(numero, mensagemParaDiretor(post, quando(post.date))) });
+      const prevista = dataAoAprovar(post, await todosOsPosts());
+      return Response.json({ ok: true, etapa: "farvalle", whatsapp: linkWhatsApp(numero, mensagemParaDiretor(post, prevista.texto)) });
     }
     if (acao === "ajuste_nexus" && ehNexus) {
       if (!comentario) return Response.json({ error: "Escreva o que precisa mudar." }, { status: 400 });
@@ -81,8 +85,16 @@ export async function POST(request: Request) {
       return Response.json({ ok: true, etapa: "nexus" });
     }
     if (acao === "aprovar_final" && (ehNexus || (ehDiretor && etapa === "farvalle"))) {
-      await mudarEtapa(slug, "aprovado", { ajuste: null, motivo: ehNexus ? "aprovação final (Nexus)" : "aprovado pelo diretor" });
-      return Response.json({ ok: true, etapa: "aprovado", quando: quando(post.date) });
+      const prevista = dataAoAprovar(post, await todosOsPosts());
+      if (prevista.expirado) {
+        return Response.json({ error: "A data comemorativa deste post já passou, então ele não vai ao ar. Fale com a Nexus." }, { status: 409 });
+      }
+      await mudarEtapa(slug, "aprovado", {
+        ajuste: null,
+        data: prevista.mudou ? dataCabecalho(prevista.iso) : undefined,
+        motivo: (ehNexus ? "aprovação final (Nexus)" : "aprovado pelo diretor") + (prevista.mudou ? `, data ajustada para ${dataCabecalho(prevista.iso)}` : ""),
+      });
+      return Response.json({ ok: true, etapa: "aprovado", quando: prevista.texto, dataMudou: prevista.mudou });
     }
     if (acao === "ajuste_diretor" && ehDiretor && etapa === "farvalle") {
       if (!comentario) return Response.json({ error: "Escreva o que precisa mudar." }, { status: 400 });
