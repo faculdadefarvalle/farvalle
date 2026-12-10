@@ -1,13 +1,15 @@
 ---
 titulo: "Bem-vindos ao Blog da Farvalle!"
 resumo: "Um espaço novo para contar o que acontece na faculdade: eventos, conquistas dos alunos, dicas de carreira e tudo sobre o vestibular."
-data: 2026-12-07 09:00
+data: 2026-12-11 08:00
 categoria: Institucional
 autor: Equipe Farvalle
 capa: /blog/bem-vindo-ao-blog-da-farvalle/capa.jpg
 capa_alt: "Turma da Farvalle reunida em sala de aula"
 capa_posicao: "50% 35%"
 tags: [farvalle, amargosa, novidades]
+seo_titulo: "Blog da Farvalle: notícias, carreira e vestibular"
+seo_descricao: "Conheça o novo blog da Farvalle, em Amargosa (BA): notícias, eventos, conquistas dos alunos, dicas de carreira e tudo sobre o Vestibular 2027.1."
 rascunho: true
 ---
 
