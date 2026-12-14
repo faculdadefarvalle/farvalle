@@ -16,6 +16,7 @@ faq:
   - pergunta: "Quais cursos a Farvalle oferece em Amargosa?"
     resposta: "Enfermagem e Fisioterapia (bacharelados) e Pedagogia (licenciatura), todos presenciais e no turno da noite."
 rascunho: true
+aprovacao: farvalle
 ---
 
 Durante muito tempo, fazer faculdade significava sair de casa, encarar horas de estrada ou mudar de cidade. Para quem mora em Amargosa e na região do Vale do Jiquiriçá, isso mudou: dá para ter **ensino superior presencial perto de casa**.
