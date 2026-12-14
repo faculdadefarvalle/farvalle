@@ -11,6 +11,7 @@ tags: [vestibular 2027.1, redação, inscrição, amargosa]
 seo_titulo: "Vestibular 2027.1 Farvalle: prova de redação online"
 seo_descricao: "Inscrição e prova de redação pelo site, do celular ou do computador. Veja o passo a passo e as regras do Vestibular 2027.1 da Farvalle, em Amargosa (BA)."
 rascunho: true
+aprovacao: farvalle
 ---
 
 Entrar na faculdade ficou mais simples. No **Vestibular 2027.1** da Farvalle, a inscrição e a prova acontecem pelo próprio site: você escolhe o curso, preenche seus dados e faz a redação ali mesmo, do celular ou do computador.
