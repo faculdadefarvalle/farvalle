@@ -16,6 +16,7 @@ faq:
   - pergunta: "Quanto tempo de estudo fora da sala de aula é preciso?"
     resposta: "Depende do curso e do semestre. O mais importante é ter uma rotina: pequenos blocos de estudo ao longo da semana rendem mais do que horas seguidas na véspera da prova."
 rascunho: true
+aprovacao: farvalle
 ---
 
 Muita gente adia a faculdade porque trabalha durante o dia. Mas, com os cursos noturnos, **trabalhar e estudar ao mesmo tempo é a realidade de muitos universitários**. O segredo está na organização. Separamos 7 dicas para você dar conta das duas coisas.
