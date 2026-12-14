@@ -18,6 +18,7 @@ faq:
   - pergunta: "Posso pedir ajuda para escolher o curso?"
     resposta: "Pode. Fale com a secretaria da Farvalle pelo WhatsApp do site e tire suas dúvidas sobre cada curso."
 rascunho: true
+aprovacao: farvalle
 ---
 
 Escolher o curso é uma das decisões mais importantes da vida, e é normal ficar em dúvida. Na Farvalle, os três cursos têm algo em comum: **trabalham com gente**. A diferença está em *como* cada profissional faz isso.
