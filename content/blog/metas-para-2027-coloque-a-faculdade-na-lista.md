@@ -17,6 +17,7 @@ faq:
     resposta: "Os cursos da Farvalle são presenciais e no turno da noite, pensados para quem trabalha durante o dia."
 data_fixa: true
 rascunho: true
+aprovacao: farvalle
 ---
 
 Toda virada de ano traz aquela lista: cuidar mais da saúde, juntar dinheiro, viajar… e, para muita gente, **finalmente começar a faculdade**. A diferença entre o desejo e a conquista costuma estar em um plano simples. Então bora montar o seu?
