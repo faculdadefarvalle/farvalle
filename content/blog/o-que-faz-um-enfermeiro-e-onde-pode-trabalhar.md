@@ -18,6 +18,7 @@ faq:
   - pergunta: "Como entrar no curso de Enfermagem da Farvalle?"
     resposta: "Pelo Vestibular 2027.1: com a prova de redação online, a nota do ENEM, transferência externa ou segunda graduação. A inscrição é feita pelo site, em [farvalle.edu.br/matricular](/matricular)."
 rascunho: true
+aprovacao: farvalle
 ---
 
 Quando alguém chega a um posto de saúde ou a um hospital, quase sempre a primeira pessoa que cuida dele é da Enfermagem. O enfermeiro está presente em praticamente todos os momentos do cuidado: na prevenção, no tratamento e na recuperação.
