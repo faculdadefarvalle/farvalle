@@ -18,6 +18,7 @@ faq:
   - pergunta: "Como entrar no curso de Fisioterapia da Farvalle?"
     resposta: "Pelo Vestibular 2027.1: com a prova de redação online, a nota do ENEM, transferência externa ou segunda graduação. A inscrição é feita pelo site, em [farvalle.edu.br/matricular](/matricular)."
 rascunho: true
+aprovacao: farvalle
 ---
 
 Muita gente pensa no fisioterapeuta só depois de uma lesão. Mas a profissão cuida do movimento humano em todas as fases da vida: do bebê ao idoso, do atleta ao trabalhador que passa o dia sentado.
