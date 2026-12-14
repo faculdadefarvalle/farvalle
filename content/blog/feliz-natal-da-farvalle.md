@@ -12,6 +12,7 @@ seo_titulo: "Feliz Natal da Farvalle"
 seo_descricao: "Uma mensagem de Natal da Farvalle – Faculdade Regional do Valle para alunos, professores, colaboradores e toda a comunidade de Amargosa e região."
 data_fixa: true
 rascunho: true
+aprovacao: farvalle
 ---
 
 O Natal é tempo de olhar para trás com gratidão e para a frente com esperança. E, aqui na Farvalle, motivo para agradecer não falta.
