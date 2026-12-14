@@ -11,6 +11,7 @@ tags: [farvalle, amargosa, novidades]
 seo_titulo: "Blog da Farvalle: notícias, carreira e vestibular"
 seo_descricao: "Conheça o novo blog da Farvalle, em Amargosa (BA): notícias, eventos, conquistas dos alunos, dicas de carreira e tudo sobre o Vestibular 2027.1."
 rascunho: true
+aprovacao: farvalle
 ---
 
 A Farvalle ganhou um cantinho novo na internet. A partir de agora, é aqui que você vai acompanhar **o dia a dia da faculdade** — do primeiro dia de aula às apresentações de fim de semestre.
