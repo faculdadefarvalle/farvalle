@@ -18,6 +18,7 @@ faq:
   - pergunta: "Dá para trabalhar e fazer Pedagogia na Farvalle?"
     resposta: "Sim. As aulas são no turno da noite, três vezes por semana, o que ajuda quem trabalha durante o dia."
 rascunho: true
+aprovacao: farvalle
 ---
 
 Pouca profissão é tão cercada de ideias prontas quanto a Pedagogia. Tem quem ache que é só para quem quer ser "tia" da escolinha, e tem quem diga que é um curso tranquilo. Vamos separar o que é mito do que é verdade.
