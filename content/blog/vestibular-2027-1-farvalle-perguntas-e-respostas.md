@@ -28,6 +28,7 @@ faq:
   - pergunta: "Onde fica a Farvalle?"
     resposta: "No Valle Shopping, na Av. Dr. Luís Sande, 147, bairro Santa Rita, em Amargosa (BA)."
 rascunho: true
+aprovacao: farvalle
 ---
 
 O **Vestibular 2027.1 da Farvalle** está com inscrições abertas, e é normal bater aquela dúvida antes de dar o primeiro passo. Por isso juntamos aqui as perguntas que mais chegam para a nossa secretaria, com respostas diretas.
