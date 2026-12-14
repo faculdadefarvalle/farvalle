@@ -18,6 +18,7 @@ faq:
   - pergunta: "Já tenho um diploma. Preciso fazer vestibular?"
     resposta: "Não precisa fazer a prova. Escolha Segunda graduação na inscrição e a secretaria passa os próximos passos."
 rascunho: true
+aprovacao: farvalle
 ---
 
 Muita gente acha que só dá para entrar na faculdade fazendo prova. Na Farvalle, o **Vestibular 2027.1** tem **quatro formas de ingresso**, e você escolhe a que combina com a sua história na hora da [inscrição](/matricular).
