@@ -48,6 +48,35 @@ export function assinaturaValida(slug: string, s: unknown): boolean {
 
 export const linkDiretor = (slug: string) => `${SITE}/blog/aprovar/post/${slug}?s=${assinatura(slug)}`;
 
+/** Link da lista do diretor (todos os posts que estão com ele). */
+export const assinaturaLista = () => createHmac("sha256", chaveMestra()).update("blog-diretor-lista").digest("base64url").slice(0, 32);
+export const listaDiretorValida = (s: unknown) => chaveMestra().length >= 16 && typeof s === "string" && iguais(s, assinaturaLista());
+export const linkListaDiretor = () => `${SITE}/blog/aprovar/diretor?s=${assinaturaLista()}`;
+export const linkPainel = () => `${SITE}/blog/aprovar/${chaveMestra()}`;
+export const SITE_URL = SITE;
+
+/**
+ * Avisa o n8n (ciclo mensal do blog) sobre um evento da aprovação — ex.: post aprovado pela Nexus → n8n manda
+ * o WhatsApp ao diretor. Autenticação: cabeçalho x-blog-chave (mesma chave do painel, guardada como credencial no n8n).
+ * Se o n8n não estiver ligado (BLOG_N8N_URL vazio) ou falhar, devolve false e o painel mostra o botão manual.
+ */
+export async function avisarN8n(evento: string, dados: Record<string, unknown>): Promise<boolean> {
+  const base = (process.env.BLOG_N8N_URL || "").replace(/\/$/, "");
+  if (!base || chaveMestra().length < 16) return false;
+  try {
+    const r = await fetch(`${base}/webhook/blog-evento`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-blog-chave": chaveMestra() },
+      body: JSON.stringify({ cliente: process.env.BLOG_CLIENTE || "farvalle", evento, ...dados }),
+      signal: AbortSignal.timeout(6000),
+      cache: "no-store",
+    });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
 const SLUG_OK = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const slugValido = (slug: unknown): slug is string => typeof slug === "string" && SLUG_OK.test(slug) && slug.length <= 120;
 

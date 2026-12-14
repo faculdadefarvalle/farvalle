@@ -51,3 +51,12 @@ galeria_posicao: meio   # ou fim
 - Se um post for aprovado **depois** da data marcada, ele vai sozinho para o **próximo dia livre (sem outro post agendado): terça ou quinta, às 9h** (horário da Bahia). Assim nenhum post se perde.
 - Posts de **data comemorativa ou evento** (Natal, Ano Novo, início das aulas etc.) levam `data_fixa: true` no cabeçalho e **nunca mudam de data**. Se a data passar sem aprovação, o painel avisa e o post não vai ao ar.
 - O painel e a página do diretor mostram a data em que o post vai ao ar se for aprovado agora.
+
+## Ciclo mensal automático (n8n)
+
+- **Aviso de pautas:** faltando 5 dias para o fim do mês (10 em dezembro), o n8n manda um WhatsApp ao diretor e à Nexus com um link para mandar pautas, eventos e novidades do mês seguinte. Prazo de 6 h, com um lembrete 3 h depois. Sem resposta, segue sozinho.
+- **Criação:** a tarefa agendada do Claude pesquisa o mês, cria os posts como rascunho (`rascunho: true`, `aprovacao: nexus`) e avisa o n8n, que manda o link deste painel para a Nexus.
+- **Aprovação:** quando a Nexus aprova, o site avisa o n8n (`/webhook/blog-evento`) e o diretor recebe o link do post no WhatsApp da Nexus. O botão manual de WhatsApp continua como reserva.
+- **Lembretes:** todo dia às 10h13, se houver post esperando (Nexus: só os que vão ao ar nos próximos 7 dias; diretor: todos que estão com ele).
+- **Publicação:** o site publica sozinho na data. A cada 15 min o n8n confere se o post abriu; se não, avisa a Nexus.
+- O n8n lê a situação dos posts em `/api/blog/ciclo` (cabeçalho `x-blog-chave`, mesma chave do painel). A lista do diretor fica em `/blog/aprovar/diretor?s=…`.

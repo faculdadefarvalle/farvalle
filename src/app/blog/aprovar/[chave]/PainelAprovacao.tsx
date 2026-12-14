@@ -40,7 +40,7 @@ export function PainelAprovacao({ chave, posts, ligada, erro, responsavel }: Pro
         l.map((x) => (x.slug === p.slug ? { ...x, etapa: data.etapa, when: data.quando || x.when, avisoData: data.quando ? undefined : x.avisoData, ajuste: acao === "ajuste_nexus" ? comentario : acao === "voltar" ? x.ajuste : undefined } : x)),
       );
       const msg: Record<string, string> = {
-        aprovar_nexus: `Aprovado! Agora é só enviar para o ${responsavel} no WhatsApp.`,
+        aprovar_nexus: data.enviadoAuto ? `Aprovado e enviado ao ${responsavel} pelo WhatsApp da Nexus ✓` : `Aprovado! Agora é só enviar para o ${responsavel} no WhatsApp.`,
         ajuste_nexus: "Pedido de ajuste anotado. O post fica parado até ser corrigido.",
         aprovar_final: `Aprovado! Entra no ar sozinho em ${data.quando || p.when}.`,
         voltar: "O post voltou para a sua aprovação.",
