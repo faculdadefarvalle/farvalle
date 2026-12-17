@@ -27,8 +27,9 @@ faq:
     resposta: "A documentação completa é pedida depois da confirmação da inscrição. Deixe separados: documento de identificação (RG ou CNH), CPF, comprovante de residência atualizado e histórico do ensino médio (ou declaração de conclusão)."
   - pergunta: "Onde fica a Farvalle?"
     resposta: "No Valle Shopping, na Av. Dr. Luís Sande, 147, bairro Santa Rita, em Amargosa (BA)."
+ajuste: "Você pode realizar sua inscrição no vestibular diretamente pelo celular ou computador. Após a inscrição, você escolhe e agenda a prova de redação para o dia e horário que forem mais convenientes para você.  É simples, prático e totalmente on-line! Basta ter acesso à internet e reservar duas horas para realizar a prova."
 rascunho: true
-aprovacao: farvalle
+aprovacao: nexus
 ---
 
 O **Vestibular 2027.1 da Farvalle** está com inscrições abertas, e é normal bater aquela dúvida antes de dar o primeiro passo. Por isso juntamos aqui as perguntas que mais chegam para a nossa secretaria, com respostas diretas.
