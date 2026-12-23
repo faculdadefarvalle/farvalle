@@ -11,8 +11,6 @@ tags: [ano novo, 2027, carta aberta, mantenedora, farvalle, amargosa]
 seo_titulo: "Carta aberta de Ano Novo da Farvalle"
 seo_descricao: "Carta aberta de Ano Novo de Vera Suzart, mantenedora da Farvalle, com votos de saúde, coragem e conquistas em 2027 para a comunidade acadêmica."
 data_fixa: true
-rascunho: true
-aprovacao: nexus
 ---
 
 *Uma mensagem de Vera Suzart, mantenedora da Faculdade Farvalle, para toda a comunidade acadêmica.*

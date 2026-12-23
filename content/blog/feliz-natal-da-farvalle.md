@@ -11,8 +11,6 @@ tags: [natal, carta aberta, mantenedora, farvalle, amargosa]
 seo_titulo: "Carta aberta de Natal da Farvalle"
 seo_descricao: "Carta aberta de Natal de Vera Suzart, mantenedora da Farvalle, com um agradecimento a alunos, professores, colaboradores e famílias de Amargosa."
 data_fixa: true
-rascunho: true
-aprovacao: nexus
 ---
 
 *Uma mensagem de Vera Suzart, mantenedora da Faculdade Farvalle, para toda a comunidade acadêmica.*
