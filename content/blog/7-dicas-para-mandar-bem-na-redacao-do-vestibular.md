@@ -17,8 +17,9 @@ faq:
     resposta: "60 minutos, contados a partir do clique em Iniciar prova. O tempo não para, mesmo se a página for fechada."
   - pergunta: "O que anula a redação?"
     resposta: "A redação escrita fora do tema proposto ou em forma de verso é anulada."
+ajuste: "Corrigir o tempo até 2 horas"
 rascunho: true
-aprovacao: farvalle
+aprovacao: nexus
 ---
 
 A redação assusta muita gente, mas tem método. Com um pouco de organização, dá para escrever um texto claro e convincente dentro do tempo. Estas dicas servem para qualquer vestibular e, claro, para a [prova de redação online da Farvalle](/blog/vestibular-2027-1-como-funciona-a-prova-de-redacao-online).
