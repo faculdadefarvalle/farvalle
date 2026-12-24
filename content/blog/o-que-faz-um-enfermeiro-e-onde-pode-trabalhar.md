@@ -1,7 +1,6 @@
 ---
 titulo: "O que faz um enfermeiro e onde ele pode trabalhar"
 resumo: "Do hospital à unidade de saúde do bairro, a Enfermagem abre muitos caminhos. Conheça a rotina e onde o enfermeiro pode atuar."
-data: 2026-12-22 09:00
 categoria: Enfermagem
 autor: Equipe Farvalle
 capa: /blog/capas/o-que-faz-um-enfermeiro-e-onde-pode-trabalhar.jpg
@@ -17,8 +16,7 @@ faq:
     resposta: "Não. O enfermeiro tem curso superior (bacharelado) e coordena a equipe de enfermagem. O técnico faz um curso técnico e atua sob a supervisão do enfermeiro."
   - pergunta: "Como entrar no curso de Enfermagem da Farvalle?"
     resposta: "Pelo Vestibular 2027.1: com a prova de redação online, a nota do ENEM, transferência externa ou segunda graduação. A inscrição é feita pelo site, em [farvalle.edu.br/matricular](/matricular)."
-rascunho: true
-aprovacao: farvalle
+data: 2026-12-29 09:00
 ---
 
 Quando alguém chega a um posto de saúde ou a um hospital, quase sempre a primeira pessoa que cuida dele é da Enfermagem. O enfermeiro está presente em praticamente todos os momentos do cuidado: na prevenção, no tratamento e na recuperação.
